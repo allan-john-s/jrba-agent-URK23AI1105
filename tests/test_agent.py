@@ -56,3 +56,7 @@ def test_trim_history_keeps_system_message():
     ]
     trimmed = agent_utils.trim_history(msgs, 4)
     assert [m["content"] for m in trimmed] == ["S", "m7", "m8", "m9"]
+
+
+def test_should_stop_missing_tool_calls():
+    assert agent_utils.should_stop(2, 6, {"content": "Hi"}) is True
