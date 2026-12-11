@@ -48,3 +48,11 @@ def test_parse_tool_call_nested_json():
     text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
     assert agent_utils.parse_tool_call(text) == ("get_order", {"order_id": "KTS1004"})
     assert agent_utils.parse_tool_call("I will answer directly.") is None
+
+
+def test_trim_history_keeps_system_message():
+    msgs = [{"role": "system", "content": "S"}] + [
+        {"role": "user", "content": f"m{i}"} for i in range(1, 10)
+    ]
+    trimmed = agent_utils.trim_history(msgs, 4)
+    assert [m["content"] for m in trimmed] == ["S", "m7", "m8", "m9"]
