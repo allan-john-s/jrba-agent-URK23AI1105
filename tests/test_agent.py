@@ -60,3 +60,10 @@ def test_trim_history_keeps_system_message():
 
 def test_should_stop_missing_tool_calls():
     assert agent_utils.should_stop(2, 6, {"content": "Hi"}) is True
+
+
+def test_is_repeated_call_checks_arguments():
+    first = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
+    second = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
+    assert agent_utils.is_repeated_call(first, second) is False
+    assert agent_utils.is_repeated_call(first, dict(first)) is True
