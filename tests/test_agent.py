@@ -67,3 +67,10 @@ def test_is_repeated_call_checks_arguments():
     second = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
     assert agent_utils.is_repeated_call(first, second) is False
     assert agent_utils.is_repeated_call(first, dict(first)) is True
+
+
+def test_estimate_tokens_rounds_up():
+    assert agent_utils.estimate_tokens("") == 0
+    assert agent_utils.estimate_tokens("abcd") == 1
+    assert agent_utils.estimate_tokens("abcde") == 2
+    assert agent_utils.estimate_tokens("Where is my order KTS1013?") == 7
